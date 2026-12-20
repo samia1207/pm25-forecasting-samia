@@ -1,16 +1,18 @@
 import numpy as np
 import pandas as pd
 
-from src.config import DATA_PROCESSED
+from src.config import DATE_COL, TARGET
 
-LAG_COLS = {"pm25": [1, 2, 3], "AOD": [1, 2, 3], "NO2": [1]}
-ROLL_COLS = ["pm25", "AOD"]
+LAG_COLS = {TARGET: [1, 2, 3], "AOD": [1, 2, 3], "NO2": [1]}
+ROLL_COLS = [TARGET, "AOD"]
 DIFF_COLS = ["AOD", "temperature_celsius", "NO2"]
 
 
 def station_features(g):
-    """Features for one station. All of them use past days only (shift(1) first)."""
-    g = g.set_index("datetime_utc")
+    """Features for one station. All of them use past days only (shift(1) first).
+    Lags and differences stay empty when a day is missing. Rolling statistics use the days that
+    really exist in the past window (no interpolation), otherwise they would be empty for most rows."""
+    g = g.set_index(DATE_COL)
     # regular daily timeline: a missing day is a NaN row, so a lag never jumps over a gap
     full = g.reindex(pd.date_range(g.index.min(), g.index.max(), freq="D"))
     out = pd.DataFrame(index=full.index)
@@ -22,9 +24,9 @@ def station_features(g):
     for c in ROLL_COLS:
         past = full[c].shift(1)
         for w in (3, 7):
-            out[f"{c}_roll{w}_mean"] = past.rolling(w, min_periods=w).mean()
-            out[f"{c}_roll{w}_std"] = past.rolling(w, min_periods=w).std()
-    out["AOD_roll7_max"] = full["AOD"].shift(1).rolling(7, min_periods=7).max()
+            out[f"{c}_roll{w}_mean"] = past.rolling(w, min_periods=1).mean()
+            out[f"{c}_roll{w}_std"] = past.rolling(w, min_periods=2).std()
+    out["AOD_roll7_max"] = full["AOD"].shift(1).rolling(7, min_periods=1).max()
 
     for c in DIFF_COLS:
         past = full[c].shift(1)
@@ -38,25 +40,19 @@ def station_features(g):
 
     # keep only the days that really exist in the data
     out = out.loc[g.index]
-    out.index.name = "datetime_utc"
+    out.index.name = DATE_COL
     return out
 
 
 def build_features(df):
+    """Adds the lag, rolling, difference and calendar features. Keeps every original column
+    (including row_id) so the fold indices still point to the right rows."""
     df = df.copy()
-    df["datetime_utc"] = pd.to_datetime(df["datetime_utc"]).dt.normalize()
-    df = df.drop_duplicates(subset=["id", "datetime_utc"]).sort_values(["id", "datetime_utc"])
+    df[DATE_COL] = pd.to_datetime(df[DATE_COL]).dt.normalize()
+    df = df.drop_duplicates(subset=["id", DATE_COL]).sort_values(["id", DATE_COL])
     parts = []
     for sid, g in df.groupby("id"):
         f = station_features(g)
         f["id"] = sid
         parts.append(f.reset_index())
-    feats = pd.concat(parts)
-    return df.merge(feats, on=["id", "datetime_utc"], how="left")
-
-
-if __name__ == "__main__":
-    data = build_features(pd.read_csv(DATA_PROCESSED))
-    out_path = DATA_PROCESSED.with_name("features.csv")
-    data.to_csv(out_path, index=False)
-    print(data.shape, "->", out_path)
+    return df.merge(pd.concat(parts), on=["id", DATE_COL], how="left")

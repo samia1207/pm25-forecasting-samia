@@ -1,117 +1,50 @@
 import pandas as pd
-import os
+from sklearn.compose import ColumnTransformer
+from sklearn.impute import MissingIndicator, SimpleImputer
+from sklearn.pipeline import FeatureUnion, Pipeline
+from sklearn.preprocessing import RobustScaler, StandardScaler
 
-# Read original dataset
-df = pd.read_csv("combined_gee_pm25.csv")
+from src.config import DATA_PROCESSED, DATE_COL, TARGET
+from src.features import build_features
 
-# Count invalid rows
-missing = df["pm25"].isna().sum()
-zero_or_negative = (df["pm25"] <= 0).sum()
-too_high = (df["pm25"] >= 500).sum()
+GAS_COLS = ["NO2", "CO", "O3"]
+# never inputs: target, row/fold bookkeeping, station id and coordinates
+NOT_FEATURES = [TARGET, "row_id", "fold", "set", "id", "latitude", "longitude"]
 
-# Clean PM2.5
-clean_df = df[
-    (df["pm25"].notna()) &
-    (df["pm25"] > 0) &
-    (df["pm25"] < 500)
-].copy()
 
-# Create results folder
-os.makedirs("Person1_Results", exist_ok=True)
+def load_dataset():
+    """Shared dataset + features. The index is row_id, so the fold files (row_id lists) work
+    directly with .loc. Columns 'set' (training / validation / test) tells the final test rows."""
+    df = pd.read_csv(DATA_PROCESSED, parse_dates=[DATE_COL])
+    df = build_features(df).sort_values("row_id")
+    return df.set_index("row_id", drop=False)
 
-# Save cleaned dataset
-clean_df.to_csv(
-    "Person1_Results/cleaned_pm25.csv",
-    index=False
-)
 
-# Save cleaning report
-report = pd.DataFrame({
-    "Item": [
-        "Original rows",
-        "Missing PM2.5",
-        "PM2.5 <= 0",
-        "PM2.5 >= 500",
-        "Removed rows",
-        "Remaining rows"
-    ],
-    "Count": [
-        len(df),
-        missing,
-        zero_or_negative,
-        too_high,
-        len(df) - len(clean_df),
-        len(clean_df)
-    ]
-})
+def feature_columns(df):
+    return [c for c in df.select_dtypes("number").columns if c not in NOT_FEATURES]
 
-report.to_csv(
-    "Person1_Results/cleaning_report.csv",
-    index=False
-)
 
-print(report)
-print("\nCleaning completed!")
-import pandas as pd
+def get_xy(df):
+    cols = feature_columns(df)
+    return df[cols], df[TARGET], df["id"]
 
-df = pd.read_csv("Person1_Results/cleaned_pm25.csv")
 
-print("\n--- STATION AUDIT ---")
-print("Unique station IDs:", df["id"].nunique())
-print("Unique sensor names:", df["sensor_name"].nunique())
-
-print("\nRepeated date + station ID:", 
-      df.duplicated(subset=["date", "id"]).sum())
-
-print("Repeated date + sensor name:",
-      df.duplicated(subset=["date", "sensor_name"]).sum())
-
-print("\n--- DATE AUDIT ---")
-print("Unique dates:", df["date"].nunique())
-print("First date:", df["date"].min())
-print("Last date:", df["date"].max())
-
-print("\nRows per station:")
-print(df.groupby("id").size().describe())
-import pandas as pd
-
-df = pd.read_csv("Person1_Results/cleaned_pm25.csv")
-
-duplicates = df[
-    df.duplicated(
-        subset=["date", "sensor_name"],
-        keep=False
-    )
-].sort_values(["sensor_name", "date"])
-
-print(duplicates[
-    ["date", "id", "sensor_name", "latitude", "longitude", "pm25"]
-].to_string(index=False))
-import pandas as pd
-
-df = pd.read_csv("Person1_Results/cleaned_pm25.csv")
-
-print("\n--- GEOGRAPHICAL AUDIT ---")
-
-print("Latitude minimum:", df["latitude"].min())
-print("Latitude maximum:", df["latitude"].max())
-
-print("Longitude minimum:", df["longitude"].min())
-print("Longitude maximum:", df["longitude"].max())
-
-print("Missing coordinates:",
-      df[["latitude", "longitude"]].isna().sum().sum())
-
-print("Unique coordinate pairs:",
-      df[["latitude", "longitude"]].drop_duplicates().shape[0])
-
-print("Unique station IDs:", df["id"].nunique())
-
-print("\n--- POSSIBLE LEAKAGE CHECK ---")
-
-print("Columns:", df.columns.tolist())
-
-print("\nCorrelation with PM2.5:")
-print(df.select_dtypes(include="number").corr()["pm25"].sort_values(
-    ascending=False
-))
+def make_preprocessor(feature_cols, scale="standard"):
+    """Fitted on the training fold only (use it inside the model Pipeline).
+    NO2, CO, O3: median + missingness indicator (no forward-fill). Other columns: median.
+    scale: 'standard', 'robust' or None (trees do not need scaling)."""
+    gas = [c for c in feature_cols if c in GAS_COLS]
+    other = [c for c in feature_cols if c not in GAS_COLS]
+    gas_branch = FeatureUnion([
+        ("median", SimpleImputer(strategy="median")),
+        ("missing", MissingIndicator(features="all")),
+    ])
+    steps = [("prep", ColumnTransformer([
+        ("gas", gas_branch, gas),
+        ("other", SimpleImputer(strategy="median"), other),
+    ]))]
+    if scale == "standard":
+        steps.append(("scale", StandardScaler()))
+    elif scale == "robust":
+        steps.append(("scale", RobustScaler()))
+    return Pipeline(steps)

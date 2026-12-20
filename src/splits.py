@@ -1,46 +1,40 @@
 import json
 
-import numpy as np
-import pandas as pd
-from sklearn.model_selection import GroupKFold, KFold, TimeSeriesSplit
+from src.config import FOLDS
+from src.preprocessing import load_dataset
 
-from src.config import DATA_PROCESSED, FOLDS, N_SPLITS, SEED, TEST_START
-
-
-def save(dev, name, splits):
-    """Save fold indices (row numbers of the cleaned file) as JSON."""
-    out = [
-        {"fold": i, "train": dev.index[tr].tolist(), "val": dev.index[va].tolist()}
-        for i, (tr, va) in enumerate(splits)
-    ]
-    with open(FOLDS / name, "w") as f:
-        json.dump(out, f)
+SCHEMES = ["temporal", "spatial", "standard"]
 
 
-def make_folds():
-    df = pd.read_csv(DATA_PROCESSED)
-    df["datetime_utc"] = pd.to_datetime(df["datetime_utc"]).dt.normalize()
+def load_folds(scheme):
+    """Folds made by the teacher. Returns a list of (train_row_ids, validation_row_ids).
+    Use them with X.loc[ids] on the table from load_dataset()."""
+    with open(FOLDS / f"folds_{scheme}.json") as f:
+        folds = json.load(f)
+    return [(x["train_indices"], x["validation_indices"]) for x in folds]
 
-    # the future test period never enters any fold
-    dev = df[df["datetime_utc"] < TEST_START]
-    FOLDS.mkdir(exist_ok=True)
 
-    # temporal: split on the sorted unique dates, 1-day gap
-    dates = np.sort(dev["datetime_utc"].unique())
-    temporal = []
-    for tr_d, va_d in TimeSeriesSplit(n_splits=N_SPLITS, gap=1).split(dates):
-        tr = np.flatnonzero(dev["datetime_utc"].isin(dates[tr_d]))
-        va = np.flatnonzero(dev["datetime_utc"].isin(dates[va_d]))
-        temporal.append((tr, va))
-    save(dev, "folds_temporal.json", temporal)
-
-    # spatial: whole stations are held out (station id is only the group)
-    save(dev, "folds_spatial.json", GroupKFold(n_splits=N_SPLITS).split(dev, groups=dev["id"]))
-
-    # standard random K-fold (diagnostic only)
-    save(dev, "folds_standard.json", KFold(N_SPLITS, shuffle=True, random_state=SEED).split(dev))
-    print("Folds saved in", FOLDS)
+def check_folds():
+    """Quick checks that the fold files are valid and never touch the test rows."""
+    df = load_dataset()
+    test_ids = set(df.index[df["set"] == "test"])
+    for scheme in SCHEMES:
+        print(f"\n{scheme}")
+        for i, (tr, va) in enumerate(load_folds(scheme)):
+            d_tr, d_va = df.loc[tr], df.loc[va]
+            msg = f"  fold {i}: train {len(tr)}, val {len(va)}"
+            assert not set(tr) & set(va), "train and validation overlap"
+            assert not (set(tr) | set(va)) & test_ids, "test rows inside a fold"
+            if scheme == "temporal":
+                gap = (d_va["date"].min() - d_tr["date"].max()).days
+                assert gap >= 2, "no one-day gap"   # a 1-day gap means one empty day in between
+                msg += f", gap {gap - 1} day(s) between train end and validation start"
+            if scheme == "spatial":
+                assert not set(d_tr["id"]) & set(d_va["id"]), "a station is in both sets"
+                msg += f", stations {d_tr['id'].nunique()} / {d_va['id'].nunique()}"
+            print(msg, "-> ok")
+    print(f"\ntest rows: {len(test_ids)} (from {df.loc[list(test_ids), 'date'].min().date()})")
 
 
 if __name__ == "__main__":
-    make_folds()
+    check_folds()
