@@ -1,0 +1,97 @@
+model_id,model_group,ablation_axis,variant,cv_scheme,cv_fold,metric,value,delta_vs_full,delta_ci_lower,delta_ci_upper,random_state,notes
+lasso_pm25,G1,reference,full,temporal,0,rmse,6.660115496562791,0.0,,,42,all 30 features
+lasso_pm25,G1,reference,full,temporal,1,rmse,12.900433021046918,0.0,,,42,all 30 features
+lasso_pm25,G1,reference,full,temporal,2,rmse,13.601991217747148,0.0,,,42,all 30 features
+lasso_pm25,G1,reference,full,temporal,3,rmse,5.340385025590678,0.0,,,42,all 30 features
+lasso_pm25,G1,reference,full,temporal,4,rmse,9.073402424957816,0.0,,,42,all 30 features
+lasso_pm25,G1,feature_group,remove_AOD,temporal,0,rmse,6.687328053326652,0.02721255676386125,,,42,
+lasso_pm25,G1,feature_group,remove_AOD,temporal,1,rmse,12.945651061344455,0.04521804029753618,,,42,
+lasso_pm25,G1,feature_group,remove_AOD,temporal,2,rmse,13.601857716787467,-0.0001335009596807879,,,42,
+lasso_pm25,G1,feature_group,remove_AOD,temporal,3,rmse,5.377262575232004,0.036877549641325835,,,42,
+lasso_pm25,G1,feature_group,remove_AOD,temporal,4,rmse,9.11877916524517,0.04537674028735417,,,42,
+lasso_pm25,G1,feature_group,remove_AOD,temporal,-1,rmse,9.54617571438715,0.030910277206079327,0.01443775883443461,0.043613422162221305,42,mean over 5 folds; CI = bootstrap of the 5 fold differences; alpha = 0.1 kept (not re-tuned)
+lasso_pm25,G1,feature_group,remove_NO2_CO_O3,temporal,0,rmse,6.720304199694442,0.06018870313165081,,,42,
+lasso_pm25,G1,feature_group,remove_NO2_CO_O3,temporal,1,rmse,13.020747583323379,0.12031456227646053,,,42,
+lasso_pm25,G1,feature_group,remove_NO2_CO_O3,temporal,2,rmse,13.640562020850224,0.03857080310307559,,,42,
+lasso_pm25,G1,feature_group,remove_NO2_CO_O3,temporal,3,rmse,5.45628344084481,0.11589841525413203,,,42,
+lasso_pm25,G1,feature_group,remove_NO2_CO_O3,temporal,4,rmse,9.10854408770138,0.03514166274356434,,,42,
+lasso_pm25,G1,feature_group,remove_NO2_CO_O3,temporal,-1,rmse,9.589288266482846,0.07402282930177666,0.041522726964986136,0.10652293163856719,42,mean over 5 folds; CI = bootstrap of the 5 fold differences; alpha = 0.1 kept (not re-tuned)
+lasso_pm25,G1,feature_group,remove_meteo,temporal,0,rmse,6.640579913414891,-0.01953558314790005,,,42,
+lasso_pm25,G1,feature_group,remove_meteo,temporal,1,rmse,12.906974847536494,0.006541826489575797,,,42,
+lasso_pm25,G1,feature_group,remove_meteo,temporal,2,rmse,13.621229003389075,0.01923778564192702,,,42,
+lasso_pm25,G1,feature_group,remove_meteo,temporal,3,rmse,5.373668780312323,0.03328375472164424,,,42,
+lasso_pm25,G1,feature_group,remove_meteo,temporal,4,rmse,9.08314072803729,0.009738303079473098,,,42,
+lasso_pm25,G1,feature_group,remove_meteo,temporal,-1,rmse,9.525118654538014,0.009853217356944022,-0.006565427462439466,0.024856173273813908,42,mean over 5 folds; CI = bootstrap of the 5 fold differences; alpha = 0.1 kept (not re-tuned)
+lasso_pm25,G1,feature_group,remove_calendar,temporal,0,rmse,6.650582388910481,-0.009533107652310413,,,42,
+lasso_pm25,G1,feature_group,remove_calendar,temporal,1,rmse,12.915999918015293,0.015566896968374877,,,42,
+lasso_pm25,G1,feature_group,remove_calendar,temporal,2,rmse,13.61687436631179,0.014883148564642568,,,42,
+lasso_pm25,G1,feature_group,remove_calendar,temporal,3,rmse,5.3448429475023955,0.004457921911717122,,,42,
+lasso_pm25,G1,feature_group,remove_calendar,temporal,4,rmse,9.08509167521954,0.011689250261722961,,,42,
+lasso_pm25,G1,feature_group,remove_calendar,temporal,-1,rmse,9.522678259191899,0.007412822010829423,-0.001714900815367848,0.01451786826555157,42,mean over 5 folds; CI = bootstrap of the 5 fold differences; alpha = 0.1 kept (not re-tuned)
+lasso_pm25,G1,feature_group,remove_lags_rolling,temporal,0,rmse,7.693006001149989,1.0328905045871979,,,42,
+lasso_pm25,G1,feature_group,remove_lags_rolling,temporal,1,rmse,11.794674864510087,-1.1057581565368313,,,42,
+lasso_pm25,G1,feature_group,remove_lags_rolling,temporal,2,rmse,14.327725614266397,0.7257343965192486,,,42,
+lasso_pm25,G1,feature_group,remove_lags_rolling,temporal,3,rmse,6.798472845941267,1.4580878203505883,,,42,
+lasso_pm25,G1,feature_group,remove_lags_rolling,temporal,4,rmse,9.755947256388037,0.6825448314302207,,,42,
+lasso_pm25,G1,feature_group,remove_lags_rolling,temporal,-1,rmse,10.073965316451156,0.5586998792700848,-0.3119458615262544,1.1651464508180525,42,mean over 5 folds; CI = bootstrap of the 5 fold differences; alpha = 0.1 kept (not re-tuned)
+lasso_pm25,G1,preprocessing,no_missing_indicator,temporal,0,rmse,6.674760600154634,0.014645103591842457,,,42,
+lasso_pm25,G1,preprocessing,no_missing_indicator,temporal,1,rmse,12.925014599701615,0.02458157865469701,,,42,
+lasso_pm25,G1,preprocessing,no_missing_indicator,temporal,2,rmse,13.599053901040286,-0.0029373167068627026,,,42,
+lasso_pm25,G1,preprocessing,no_missing_indicator,temporal,3,rmse,5.332647006807873,-0.007738018782805334,,,42,
+lasso_pm25,G1,preprocessing,no_missing_indicator,temporal,4,rmse,9.073210484399915,-0.00019194055790094922,,,42,
+lasso_pm25,G1,preprocessing,no_missing_indicator,temporal,-1,rmse,9.520937318420865,0.005671881239794096,-0.004308522307447405,0.016632398604413366,42,mean over 5 folds; CI = bootstrap of the 5 fold differences; alpha = 0.1 kept (not re-tuned)
+lasso_pm25,G1,preprocessing,log1p_target,temporal,0,rmse,7.993747734554758,1.3336322379919672,,,42,
+lasso_pm25,G1,preprocessing,log1p_target,temporal,1,rmse,11.911207514284099,-0.9892255067628195,,,42,
+lasso_pm25,G1,preprocessing,log1p_target,temporal,2,rmse,14.79535070340938,1.1933594856622314,,,42,
+lasso_pm25,G1,preprocessing,log1p_target,temporal,3,rmse,7.810643462504988,2.4702584369143095,,,42,
+lasso_pm25,G1,preprocessing,log1p_target,temporal,4,rmse,10.191490843698064,1.118088418740248,,,42,
+lasso_pm25,G1,preprocessing,log1p_target,temporal,-1,rmse,10.540488051690257,1.0252226145091874,-0.10319117271124867,1.9444446430290818,42,mean over 5 folds; CI = bootstrap of the 5 fold differences; alpha re-tuned on the same folds: best alpha = 1; RMSE with alpha 0.1 = 6.41e+09
+lasso_pm25,G1,reference,full,temporal,-1,rmse,9.515265437181071,0.0,,,42,mean over 5 folds
+lasso_pm25,G1,reference,full,spatial,0,rmse,10.559854194942641,0.0,,,42,all 30 features
+lasso_pm25,G1,reference,full,spatial,1,rmse,11.094886260466598,0.0,,,42,all 30 features
+lasso_pm25,G1,reference,full,spatial,2,rmse,10.977814314483123,0.0,,,42,all 30 features
+lasso_pm25,G1,reference,full,spatial,3,rmse,6.784284043252779,0.0,,,42,all 30 features
+lasso_pm25,G1,reference,full,spatial,4,rmse,6.828405579743324,0.0,,,42,all 30 features
+lasso_pm25,G1,feature_group,remove_AOD,spatial,0,rmse,10.586917957812812,0.02706376287017065,,,42,
+lasso_pm25,G1,feature_group,remove_AOD,spatial,1,rmse,11.130645911967369,0.03575965150077032,,,42,
+lasso_pm25,G1,feature_group,remove_AOD,spatial,2,rmse,10.994928297831288,0.017113983348165718,,,42,
+lasso_pm25,G1,feature_group,remove_AOD,spatial,3,rmse,6.829451490335906,0.045167447083127144,,,42,
+lasso_pm25,G1,feature_group,remove_AOD,spatial,4,rmse,6.855444735706195,0.02703915596287132,,,42,
+lasso_pm25,G1,feature_group,remove_AOD,spatial,-1,rmse,9.279477678730712,0.03042880015302103,0.022828151501627758,0.03792597339794455,42,mean over 5 folds; CI = bootstrap of the 5 fold differences; alpha = 0.1 kept (not re-tuned)
+lasso_pm25,G1,feature_group,remove_NO2_CO_O3,spatial,0,rmse,10.600746100682018,0.040891905739377066,,,42,
+lasso_pm25,G1,feature_group,remove_NO2_CO_O3,spatial,1,rmse,11.170814724621465,0.07592846415486676,,,42,
+lasso_pm25,G1,feature_group,remove_NO2_CO_O3,spatial,2,rmse,11.005653071995118,0.027838757511995382,,,42,
+lasso_pm25,G1,feature_group,remove_NO2_CO_O3,spatial,3,rmse,6.886834401637282,0.10255035838450333,,,42,
+lasso_pm25,G1,feature_group,remove_NO2_CO_O3,spatial,4,rmse,6.913748720293534,0.08534314055021053,,,42,
+lasso_pm25,G1,feature_group,remove_NO2_CO_O3,spatial,-1,rmse,9.315559403845883,0.06651052526819061,0.04267795813152233,0.0903430924048589,42,mean over 5 folds; CI = bootstrap of the 5 fold differences; alpha = 0.1 kept (not re-tuned)
+lasso_pm25,G1,feature_group,remove_meteo,spatial,0,rmse,10.556679745248719,-0.003174449693922554,,,42,
+lasso_pm25,G1,feature_group,remove_meteo,spatial,1,rmse,11.09808590711039,0.003199646643791354,,,42,
+lasso_pm25,G1,feature_group,remove_meteo,spatial,2,rmse,10.995641730087797,0.017827415604674712,,,42,
+lasso_pm25,G1,feature_group,remove_meteo,spatial,3,rmse,6.794990277894031,0.010706234641252088,,,42,
+lasso_pm25,G1,feature_group,remove_meteo,spatial,4,rmse,6.85071085537204,0.022305275628716537,,,42,
+lasso_pm25,G1,feature_group,remove_meteo,spatial,-1,rmse,9.259221703142597,0.010172824564902427,0.0021513257081979377,0.018194323421606918,42,mean over 5 folds; CI = bootstrap of the 5 fold differences; alpha = 0.1 kept (not re-tuned)
+lasso_pm25,G1,feature_group,remove_calendar,spatial,0,rmse,10.567266146055104,0.0074119511124628445,,,42,
+lasso_pm25,G1,feature_group,remove_calendar,spatial,1,rmse,11.108390603861091,0.01350434339449258,,,42,
+lasso_pm25,G1,feature_group,remove_calendar,spatial,2,rmse,10.99096381888458,0.01314950440145779,,,42,
+lasso_pm25,G1,feature_group,remove_calendar,spatial,3,rmse,6.780522402374226,-0.0037616408785527966,,,42,
+lasso_pm25,G1,feature_group,remove_calendar,spatial,4,rmse,6.826869954605243,-0.0015356251380804764,,,42,
+lasso_pm25,G1,feature_group,remove_calendar,spatial,-1,rmse,9.254802585156048,0.005753706578355988,-0.0006365161841607403,0.012143929340872717,42,mean over 5 folds; CI = bootstrap of the 5 fold differences; alpha = 0.1 kept (not re-tuned)
+lasso_pm25,G1,feature_group,remove_lags_rolling,spatial,0,rmse,11.37472886471844,0.8148746697757989,,,42,
+lasso_pm25,G1,feature_group,remove_lags_rolling,spatial,1,rmse,11.419030190948968,0.32414393048236967,,,42,
+lasso_pm25,G1,feature_group,remove_lags_rolling,spatial,2,rmse,11.603827569492543,0.6260132550094202,,,42,
+lasso_pm25,G1,feature_group,remove_lags_rolling,spatial,3,rmse,7.841267529751546,1.0569834864987673,,,42,
+lasso_pm25,G1,feature_group,remove_lags_rolling,spatial,4,rmse,7.850914036179227,1.0225084564359035,,,42,
+lasso_pm25,G1,feature_group,remove_lags_rolling,spatial,-1,rmse,10.017953638218145,0.7689047596404519,0.5204362261997414,0.9947717111290281,42,mean over 5 folds; CI = bootstrap of the 5 fold differences; alpha = 0.1 kept (not re-tuned)
+lasso_pm25,G1,preprocessing,no_missing_indicator,spatial,0,rmse,10.559854123604767,-7.133787427449079e-08,,,42,
+lasso_pm25,G1,preprocessing,no_missing_indicator,spatial,1,rmse,11.094884841967547,-1.4184990515531126e-06,,,42,
+lasso_pm25,G1,preprocessing,no_missing_indicator,spatial,2,rmse,10.977814231462295,-8.30208275459654e-08,,,42,
+lasso_pm25,G1,preprocessing,no_missing_indicator,spatial,3,rmse,6.783712520304285,-0.0005715229484932749,,,42,
+lasso_pm25,G1,preprocessing,no_missing_indicator,spatial,4,rmse,6.828405648865759,6.912243577517074e-08,,,42,
+lasso_pm25,G1,preprocessing,no_missing_indicator,spatial,-1,rmse,9.24893427324093,-0.00011460533676217466,-0.00034318364441912055,-1.7490340908921098e-08,42,mean over 5 folds; CI = bootstrap of the 5 fold differences; alpha = 0.1 kept (not re-tuned)
+lasso_pm25,G1,preprocessing,log1p_target,spatial,0,rmse,11.910884823348471,1.3510306284058302,,,42,
+lasso_pm25,G1,preprocessing,log1p_target,spatial,1,rmse,11.707547317999701,0.6126610575331028,,,42,
+lasso_pm25,G1,preprocessing,log1p_target,spatial,2,rmse,11.803751244939182,0.8259369304560593,,,42,
+lasso_pm25,G1,preprocessing,log1p_target,spatial,3,rmse,8.57553633406526,1.7912522908124817,,,42,
+lasso_pm25,G1,preprocessing,log1p_target,spatial,4,rmse,8.132755210474311,1.3043496307309876,,,42,
+lasso_pm25,G1,preprocessing,log1p_target,spatial,-1,rmse,10.426094986165387,1.1770461075876923,0.8029901462922396,1.5180164988218932,42,mean over 5 folds; CI = bootstrap of the 5 fold differences; alpha re-tuned on the same folds: best alpha = 1; RMSE with alpha 0.1 = 167.2
+lasso_pm25,G1,reference,full,spatial,-1,rmse,9.249048878577694,0.0,,,42,mean over 5 folds
