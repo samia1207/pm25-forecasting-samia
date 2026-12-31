@@ -1,0 +1,7 @@
+model_group,model_a,model_b,comparison_axis,spearman_rho,jaccard_top5,rho_threshold_met,jaccard_threshold_met,notes
+G1,lasso_pm25,lasso_pm25,across_folds,0.3254707692436521,0.38690476190476186,False,False,temporal: mean over 10 fold pairs; min rho -0.14
+G1,lasso_pm25,lasso_pm25,across_folds,0.7056236911875452,0.6047619047619047,False,True,spatial: mean over 10 fold pairs; min rho 0.32
+G1,lasso_pm25,lasso_pm25,across_folds,0.6480020784310816,0.5535714285714286,False,False,standard: mean over 10 fold pairs; min rho 0.31
+G1,lasso_pm25_temporal,lasso_pm25_spatial,across_schemes,0.617075502007036,1.0,False,True,mean permutation importance over the 5 folds of each scheme
+G1,lasso_pm25_temporal,lasso_pm25_standard,across_schemes,0.5781590374449326,0.6666666666666666,False,True,mean permutation importance over the 5 folds of each scheme
+G1,lasso_pm25_spatial,lasso_pm25_standard,across_schemes,0.9471431122546903,0.6666666666666666,True,True,mean permutation importance over the 5 folds of each scheme

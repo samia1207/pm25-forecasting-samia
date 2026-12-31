@@ -1,0 +1,6 @@
+case,date,station,observed,predicted,error,top_contributions
+low (<10),2025-09-17,93,5.9,7.36,-1.46,target_lag1 -1.00; AOD -0.43; pressure_mb -0.39
+medium (10-25),2025-08-19,2,13.51,12.41,1.1,AOD +1.67; target_lag1 +1.23; target_roll7_mean +0.92
+high (25-50),2025-02-20,106,29.06,13.35,15.71,target_lag1 +2.52; target_roll7_mean +1.09; target_roll3_mean +0.82
+extreme (>50),2025-11-14,85,62.76,10.59,52.18,wind_v +1.40; NO2 -0.84; target_roll7_mean -0.73
+largest error,2025-01-15,99,168.0,8.98,159.02,NO2 +2.14; target_roll7_mean -2.06; doy_cos +0.87
