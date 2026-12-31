@@ -225,7 +225,20 @@ python -m src.evaluate
 ```
 
 The script evaluates the model and automatically generates the evaluation CSV files inside the `results/` directory.
+### Run the Explainability Analysis (P2)
 
+From the main project directory, execute:
+
+```bash
+python -m scripts.run_explicability
+```
+
+This generates:
+
+- `results/feature_importance.csv`
+- `results/ranking_stability.csv`
+- `results/local_cases.csv`
+- `figures/fig_importance.png`
 ## Conclusion
 
 This project demonstrates the application of machine learning to daily PM2.5 forecasting using historical environmental and meteorological data.
